@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f8ff">
+  <title>FrameCheck — Image authenticity checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FrameCheck home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FrameCheck</span>
+      </a>
+      <span class="model-status" id="modelStatus" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        Checking model…
+      </span>
+    </header>
+
+    <section class="intro" aria-labelledby="pageTitle">
+      <span class="eyebrow"><span aria-hidden="true">✦</span> IMAGE AUTHENTICITY CHECK</span>
+      <h1 id="pageTitle">Real or fake?<br><span>Let’s take a look.</span></h1>
+      <p>Upload a face image to run the model. Its result is a prediction, not proof.</p>
+    </section>
+
+    <section class="checker-card" aria-label="Image checker">
+      <label class="upload-area" id="uploadArea" for="imageInput">
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" aria-describedby="uploadHint">
+        <span class="upload-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 31V10m0 0-8 8m8-8 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 29v8a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3v-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="upload-title" id="previewArea">Drop your image here</span>
+        <span class="upload-subtitle">or <span class="browse-link">browse files</span></span>
+        <span class="hint" id="uploadHint">JPG, PNG or WebP · Up to 10 MB</span>
+      </label>
+
+      <button class="analyze-btn" id="analyzeBtn" disabled>
+        <span>Check this image</span>
+        <span class="button-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="error-message" id="errorArea" role="alert"></p>
+
+      <section class="result-area" id="resultArea" aria-live="polite" aria-atomic="true" hidden>
+        <div class="result-heading">
+          <span class="result-sparkle" aria-hidden="true">✦</span>
+          <div>
+            <p class="result-kicker">ANALYSIS COMPLETE</p>
+            <h2>Model prediction</h2>
+          </div>
+        </div>
+        <div class="result-label" id="resultLabel">—</div>
+        <p class="result-note" id="demoNotice" hidden>The bundled checkpoint is untrained. This result is not meaningful until you train the model on labeled examples.</p>
+        <p class="result-note">AI predictions can be wrong. Use this as one signal, not proof.</p>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span class="footer-icon" aria-hidden="true">◎</span>
+      Images are checked by the model running with this app.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
